@@ -1,0 +1,263 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'"><title>连接测试 · 非凡传媒交付台账</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6fa;color:#172640;font:14px system-ui}header,section,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding:18px 6%;background:white;border-bottom:1px solid #e5e8ef;font-size:18px;font-weight:700}i{display:inline-block;background:#5447df;color:white;padding:5px 9px;border-radius:10px;margin-right:10px;font-style:normal}main{max-width:1160px;margin:36px auto;padding:0 4%}button,input,select{font:inherit;padding:10px 15px;border-radius:9px;border:1px solid #dde1ea;background:white;color:inherit;max-width:100%}button{cursor:pointer;font-weight:550}button:hover{border-color:#6556ee;color:#5844cd}.primary,.primary:hover{background:#5848dd;color:white}article,dialog{background:white;border:1px solid #e3e6ee;border-radius:16px;padding:22px;margin-top:20px}dialog{margin:auto;width:420px}dialog::backdrop{background:#13204466}label,input,select{display:block;width:100%;margin:10px 0}h1,h2,p{margin:0 0 8px}h2{font-size:18px}p,small,summary{color:#69748b;font-weight:400;font-size:13px}section article{flex:1;min-width:145px}strong{display:block;font-size:30px;margin-top:10px}.accent{background:#302974;color:white}.accent p{color:#d4d2ff}details{padding:18px 0;border-top:1px solid #edf0f5}summary{cursor:pointer;line-height:2.2}b{color:#202f49;font-size:16px;margin-right:14px}em{color:#5443cb;background:#efedff;padding:5px 10px;border-radius:8px;font-style:normal;float:right}#search{width:220px}.line{padding:12px;background:#f7f8fb;margin:6px 0;border-radius:7px;overflow-wrap:anywhere}.empty{text-align:center;padding:58px 0}form .row{margin-top:24px}#list{overflow-wrap:anywhere}#list .row{margin-top:12px}
+@media(max-width:600px){header{padding:12px 4%;font-size:16px}main{margin:20px auto}h1{font-size:21px}p,small{font-size:12px}article{padding:14px;margin-top:14px}section{gap:5px;flex-wrap:nowrap}section article{min-width:0;padding:10px 6px;text-align:center}section p{height:36px}strong{font-size:23px;margin-top:0}button{padding:9px;font-size:13px}#search{width:55%}summary{font-size:12px}em{padding:2px 7px}.line{gap:6px;padding:8px}.line span{flex:1}.line small{width:100%}#list .row div:last-child{display:flex;gap:8px;width:100%}#list button{flex:1}#list .line button{flex:none}dialog{padding:18px;width:92%}} .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;background:#f1f0ff;padding:15px;border-radius:10px;color:#645e88;font-size:12px;margin:12px 0}.metrics b{display:block;margin:5px 0 0}.line span{flex:1}section article:not(:first-child) strong{font-size:19px}.block{background:#f5f5fd;color:#5141c5;padding:12px 14px;margin-bottom:10px;border-radius:12px;font-weight:650}.block label{font-weight:400;color:#27344b;font-size:13px;min-width:0;margin-bottom:0}.block input{margin:4px 0 0;padding:9px;font-size:16px}.pair{display:flex;gap:10px}dialog{max-height:90dvh;overflow:auto}summary em{line-height:1.6}
+@media(max-width:720px){.metrics{grid-template-columns:1fr 1fr}summary em{float:none;display:block;width:fit-content;margin-bottom:5px}section{display:grid;grid-template-columns:1fr 1fr;gap:8px}section article:first-child{grid-column:span 2;display:flex;align-items:center;justify-content:space-between}section article{margin-top:0;min-width:0;padding:12px;text-align:left}section{margin-top:18px}section p{height:auto;margin:0}section strong{margin:0}section article:not(:first-child) strong{font-size:13px;margin-top:8px}.line small{line-height:1.8}form .row{margin-top:10px}}.plan{display:inline-block;padding:4px 9px;background:#e0f6ef;color:#126550;border-radius:7px;margin-right:10px;font-size:13px}@media(max-width:600px){.plan+small{display:block;margin-top:6px}}#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:0 18px}#cards .metrics{grid-template-columns:1fr 1fr}h2{overflow-wrap:anywhere}.dates{display:block;margin-left:16px;font-variant-numeric:tabular-nums}summary{color:#293a58;cursor:pointer}summary em{display:none}select{cursor:pointer;font-size:16px}header button{padding:8px}#params .block{margin-top:12px}@media(max-width:440px){header{font-size:14px;gap:4px}header button{font-size:12px;padding:7px}i{margin-right:4px}.metrics{font-size:11px}}details .metrics{grid-template-columns:repeat(3,1fr)}.plan{background:color-mix(in srgb,var(--tone) 12%,white);color:#1b2639;font-weight:600;margin:3px 5px}.plan:before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--tone);margin-right:6px}#undoBar{position:sticky;top:4px;z-index:3;margin:auto;background:#252449;color:white;text-align:center;padding:7px;font-size:13px}#undoBar button,.fix{padding:6px 9px;font-size:12px}.early{color:#aa4f00;font-weight:600}input[type=color]{padding:4px;height:40px}#list .row .fix{flex:none}#cards article{border-top:4px solid var(--tone)}@media(max-width:600px){details .metrics{grid-template-columns:1fr 1fr}details .metrics div:last-child{grid-column:span 2}#list .row div:last-child{flex-wrap:wrap}#list .row div:last-child button{white-space:nowrap;padding:8px 6px}}input,select,.pair label,.metrics div,.row>div{min-width:0}.metrics b,#cards h2,.plan{overflow-wrap:anywhere;max-width:100%}.metrics b{margin-right:0}dialog{overflow-wrap:anywhere}#choices button{white-space:normal}#params .pair label{width:100%}#notice{overflow-wrap:anywhere}#undoBar{max-height:25dvh;overflow:auto}dialog{max-height:90dvh}input[type=date]{min-width:0;max-width:100%}#problem{overflow-wrap:anywhere}#cards .row h2{min-width:0}#choices{display:grid;grid-template-columns:minmax(0,1fr)}@media(max-width:600px){input,select{font-size:16px}} .expired,.soon{white-space:nowrap;font-size:12px;font-weight:600;margin-right:8px;color:#ad251f}.soon{color:#925300}#list .row small{display:block;margin-top:5px}#undoBar:not([hidden]){display:flex;align-items:center;justify-content:center;gap:12px;top:0}#notice{min-width:0;text-align:left}#undoBar button{flex:none;color:#302974;background:#fff;border:1px solid #fff;font-size:14px;font-weight:600;padding:9px 12px;min-height:40px}#undoBar button:hover{background:#e9e7ff;color:#24186b}#undoBar button:focus-visible{outline:3px solid #ffd85d;outline-offset:2px}#undoBar button:active{background:#d8d4ff;color:#21185a}@media(max-width:370px){header{justify-content:center;gap:9px}header>span{width:100%;text-align:center}} #stats{display:block;margin-top:18px}#stats .accent{display:block;background:#302974;border:none;border-radius:19px;padding:16px;text-align:left;margin:0;color:white}#stats .accent p{font-size:16px;color:#e5e3ff;margin:0 0 8px;height:auto}#stats .accent strong{font-size:19px;font-weight:700;margin:0;overflow-wrap:anywhere}textarea{display:block;width:100%;border:1px solid #c9cbe0;border-radius:10px;padding:12px;font:400 16px/1.6 system-ui;resize:vertical;margin-top:8px;outline-color:#5848dd}.topicHelp{font-size:13px;font-weight:400;color:#505879}#topicCount{color:#4a36c0;font-weight:600;margin:10px 0 0}.topics{padding:4px 0;border:0}.topics summary{color:#5141c5;font-size:14px;font-weight:600}.topicGroup{padding:0 12px 6px;border-left:3px solid #d7d2ff}.topicGroup li{margin:6px 0;line-height:1.6;overflow-wrap:anywhere}.topicGroup ol{padding-left:24px}.topicGroup li::marker{color:#7164ce}header nav{display:flex;gap:4px;background:#f3f4fb;padding:4px;border-radius:12px}header nav button{background:transparent;border:none;color:#58627c}header nav button[aria-current=page]{background:#5144ce;color:white;box-shadow:0 2px 5px #5144ce26}@media(max-width:620px){header{justify-content:center;gap:12px}header nav{width:100%}header nav button{flex:1;font-size:14px;white-space:nowrap;padding:10px 3px}}header nav{align-items:center}header nav form{margin:0}header nav form button{color:#6a5261}@media(max-width:420px){header nav button{font-size:13px;padding:9px 2px}header nav form button{padding:9px 6px}}.topics li{white-space:pre-wrap} </style>
+<header><span><i>▥</i>非凡传媒交付台账</span><nav><button id=localTab onclick="switchRegion('local')">本地客户</button><button id=awayTab onclick="switchRegion('away')">外地客户</button><button id=planTab onclick="page(true)">套餐设置</button><button onclick="location.reload()">重置演示</button></nav></header><div style="background:#fff3d9;border-bottom:1px solid #f7dda0;color:#714809;font-size:14px;line-height:1.7;padding:12px 5%;text-align:center" role=status><strong id=networkTest>正在加载测试页面…</strong>　仅供模拟，刷新即重置。请勿填写真实资料。</div><div id=sync role=status style="text-align:center;padding:6px;color:#5247a2">正在同步…</div><div hidden id=undoBar><span id=notice role=status></span> <button onclick="revertOne()">↶ 撤销上一步</button></div>
+<main hidden id=catalog><div class=row><div><h1>套餐设置</h1><p>修改仅用于之后的签约与续费，已登记的周期保持不变。</p></div><button class=primary onclick="openForm('s')">＋ 新增套餐</button></div><div id=cards></div>
+</main><main id=home><div class=row><div><h1>客户交付概览</h1><p><span id=customerCount></span></p></div><button class=primary onclick="openForm('c')">＋ 新增客户</button></div>
+<section id=stats></section><article><div class=row><h2>客户与周期</h2><input type=search id=search placeholder="搜索客户名称" oninput="render()"></div><div id=list>正在加载…</div></article></main>
+<dialog id=modal><form id=entry><h2 id=heading></h2><div id=fields></div><div role=alert id=problem aria-live=polite style="color:#aa2532"></div><div class=row><button type=button onclick="modal.close()">取消</button><button class=primary id=save>模拟保存</button></div></form></dialog>
+<script>
+let records=[]
+function sum(a){return ['live','n','sales'].map(k=>a.reduce((t,x)=>t+(x[k]||0),0))}
+function cash(n){return '¥'+(n/100).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function counts(a){let [l,v]=sum(a);return '直播 '+l+' 场 · 视频 '+v+' 条'}
+function metrics(a,p){let [l,v,g]=sum(a);return '<div class="metrics">'+['直播（已交付 / 套餐）','视频（已交付 / 套餐）','成交额'].map((k,i)=>'<div>'+k+'<b>'+[l+' / '+p.l+' 场',v+' / '+p.v+' 条',cash(g)][i]+'</b></div>').join('')+'</div>'}
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+let data=[],kind,cid,editId
+const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10)
+function refresh(){data=records;render()}
+function hasChanges(){return changes.length>0||modal.open}
+let renderedDate=today()
+function checkDate(){if(!busy&&!modal.open&&renderedDate!==today()){renderedDate=today();render()}}
+setInterval(checkDate,30000)
+document.addEventListener('visibilitychange',checkDate)
+function topicLines(value){return value.split(/\r?\n/).map(t=>t.trim()).filter(Boolean)}
+function videoList(items){
+const videos=items.filter(r=>r.n)
+if(!videos.length)return ''
+return '<details class=topics><summary>本期视频主题 · '+sum(videos)[1]+' 条</summary>'+videos.map(r=>'<div class=topicGroup><div class=row><small>'+r.d+' · '+r.n+' 条</small><button class=fix onclick="openForm(\'d\','+r.cid+','+r.id+')">'+(r.topics?.length?'编辑主题':'补录主题')+'</button></div>'+(r.topics?.length?'<ol>'+r.topics.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol>':'<p>主题待补录</p>')+'</div>').join('')+'</details>'
+}
+let region=location.hash==='#away'?'away':'local'
+function syncRegion(){
+const settings=!catalog.hidden
+for(const [tab,active] of [[localTab,!settings&&region==='local'],[awayTab,!settings&&region==='away'],[planTab,settings]])tab.setAttribute('aria-current',active?'page':'false')
+home.querySelector('h1').textContent=region==='local'?'本地客户':'外地客户'
+if(location.hash!=='#'+region)history.replaceState(null,'','#'+region)
+}
+function switchRegion(r){
+if(region!==r)search.value=''
+region=r;page(false);render()
+}
+function regionField(value){
+entry.elements.titleText.closest('label').insertAdjacentHTML('afterend','<label>客户归属<select name=region><option value=local>本地客户</option><option value=away>外地客户</option></select></label>')
+entry.elements.region.value=value
+}
+function render(){
+syncRegion()
+const collapsed=new Set([...list.querySelectorAll('details[data-period]:not([open])')].map(el=>el.dataset.period))
+const expanded=new Set([...list.querySelectorAll('details[data-period][open]')].map(el=>el.dataset.period))
+let clients=data.filter(x=>x.k==='c'&&x.region===region),total=[],html=''
+for(let c of clients){
+let rows=data.filter(x=>x.cid===c.id), periods=[c,...rows.filter(x=>x.k==='p').sort((a,b)=>a.d.localeCompare(b.d))],body=''
+const latest=periods.filter(p=>p.d<=today()).at(-1)
+const expired='<span class=expired>🔴 已到期</span>'
+const days=latest?(Date.parse(latest.end)-Date.parse(today()))/86400000:null
+const reminder=!latest?'':days<=0?expired:days<=7?'<span class=soon>'+(days<=3?'🟠':'🟡')+' 剩余 '+days+' 天</span>':''
+periods.forEach((p,i)=>{
+let next=periods[i+1]?.d,active=p.d<=today()&&p.end>=today(),items=rows.filter(x=>x.k==='d'&&x.d>=p.d&&x.d<=p.end).sort((a,b)=>b.d.localeCompare(a.d)),n=items.reduce((s,x)=>s+x.n,0)
+total.push(...items)
+body='<details data-period="'+p.id+'" '+((active&&!collapsed.has(String(p.id)))||expanded.has(String(p.id))?'open':'')+'><summary><em>'+counts(items)+'</em>第 '+(i+1)+' 期 · '+tag(p)+' · '+(p===latest&&days<=0?expired:active?'当前周期':p.d>today()?'未开始':'已结束')+'<span class=dates>'+p.d+' 至 '+p.end+'</span></summary><button class=fix onclick="openForm(\''+p.k+'\','+(i?c.id:0)+','+p.id+')">编辑周期</button>' +(items.length?' <button class=fix onclick="pickRecord('+c.id+','+p.id+')">修改交付</button>':'')+metrics(items,p)+videoList(items)+'</details>'+body
+})
+if(c.name.includes(search.value.trim()))html+='<div class=row><div><b>'+esc(c.name)+'</b>'+tag(latest)+reminder+'<small>首次合作 '+c.d+'</small></div><div><button class=fix onclick="editClient('+c.id+')">编辑客户</button><button onclick="openForm(\'p\','+c.id+')">登记续费</button> <button class=primary onclick="openForm(\'d\','+c.id+')">＋ 记录交付</button></div></div><br>'+body
+}
+customerCount.textContent='合作客户 '+clients.length+' 家'
+stats.innerHTML='<article class="accent"><p>累计交付</p><strong>'+counts(total)+'</strong></article>'
+list.innerHTML=html||'<div class=empty><h2>'+(clients.length?'没有匹配的客户':'还没有客户')+'</h2><p>新增客户并填写首次合作日期，系统会自动建立第一个周期。</p></div>'
+}
+const packages=[['基础套餐',2,6],['综合套餐',8,12],['直播套餐',10,0],['视频套餐',0,15]].map(([name,l,v])=>({name,l,v}))
+function shift(d,n){let t=new Date(d);if(isNaN(t))return '';t.setUTCDate(t.getUTCDate()+n);return t.getUTCFullYear()>9999?'':t.toISOString().slice(0,10)}
+function assign(p,j,end){let q=packages[j];Object.assign(p,{j,plan:q.name,l:q.l,v:q.v,end})}
+function periodsFor(c){return [c,...records.filter(x=>x.k==='p'&&x.cid===c.id)].sort((a,b)=>a.d.localeCompare(b.d))}
+
+const colors=['#2172d6','#8243ce','#e36114','#028469','#c82d6d','#0787aa','#a27903','#a52c2c']
+function autoColor(){return colors.find(t=>!packages.some(q=>q.color===t))||'#'+Math.floor(Math.random()*16777216).toString(16).padStart(6,'0')}
+packages.forEach((q,i)=>q.color=colors[i])
+function tag(p){return '<span class=plan style="--tone:'+(packages[p?.j]?.color||'#8891a2')+'">'+esc(p?.plan||'暂无生效套餐')+'</span>'}
+let nextId=records.length+1
+function deleteClient(id){
+const client=records.find(x=>x.k==='c'&&x.id===id)
+if(!client||!modal.open||clientEdit!==id)return
+const count=records.filter(x=>x.k==='d'&&x.cid===id).length
+if(!confirm('确定删除客户「'+client.name+'」吗？\n将一并删除 '+periodsFor(client).length+' 个合作周期和 '+count+' 条交付记录。删除后可在页面顶部撤销。'))return
+changes.push(structuredClone({records,packages,region,query:search.value,label:'删除客户 · '+client.name}))
+const kept=records.filter(x=>x.id!==id&&x.cid!==id)
+records.splice(0,records.length,...kept)
+search.value=''
+modal.close();persist()
+}
+const changes=[]
+function statusBar(){undoBar.hidden=!changes.length;notice.textContent=changes.length?'模拟操作 · '+changes.at(-1).label:''}
+function revertOne(){
+let prev=changes.pop();if(!prev)return;region=prev.region;search.value=prev.query
+records.splice(0,records.length,...prev.records);packages.splice(0,packages.length,...prev.packages)
+persist()
+}
+
+function page(settings){
+home.hidden=settings;catalog.hidden=!settings;syncRegion()
+cards.innerHTML=packages.map((q,i)=>'<article style="--tone:'+q.color+'"><div class=row><h2>'+tag({j:i,plan:q.name})+'</h2><button onclick="openForm(\'s\',0,'+i+')">编辑套餐</button></div><div class="metrics"><div>直播场次<b>'+q.l+' 场</b></div><div>视频条数<b>'+q.v+' 条</b></div></div></article>').join('')
+window.scrollTo(0,0)
+}
+function num(label,key,val,min=0,money=false){return '<label>'+label+'<input required type=number min='+min+' max='+(money?999999999.99:99999)+' step='+(money?'0.01':'1')+' name='+key+' value="'+val+'"></label>'}
+function dateInput(label,key,d){return '<label>'+label+'<input required type=date name='+key+' value="'+d+'"></label>'}
+function pickRecord(id,pid){
+let period=data.find(x=>x.id===pid)
+heading.textContent='选择要修改的交付'
+problem.textContent=''
+fields.innerHTML='<div id=choices></div>'
+for(let x of data.filter(x=>x.k==='d'&&x.cid===id&&x.d>=period.d&&x.d<=period.end).sort((a,b)=>b.d.localeCompare(a.d))){
+let btn=document.createElement('button')
+btn.type='button';btn.style='width:100%;margin:6px 0;text-align:left'
+btn.textContent=x.d+' · '+(x.live?'直播 '+x.live+' 场 · '+cash(x.sales):'视频 '+x.n+' 条 · '+(x.topics?.[0]||'主题待补录'))
+btn.onclick=()=>openForm('d',id,x.id)
+choices.append(btn)
+}
+save.hidden=true
+modal.showModal();modal.scrollTop=0
+}
+let clientEdit=0
+function currentPeriod(client){
+return periodsFor(client).find(p=>p.d<=today()&&today()<=p.end)
+}
+function editClient(id){
+const client=records.find(x=>x.id===id),p=currentPeriod(client)
+openForm(p?.k||'c',p?.k==='p'?id:0,p?.id||-1)
+clientEdit=id
+heading.textContent='编辑客户与周期'
+if(!p)fields.innerHTML='<p>暂无生效周期。如需修改往期或未来套餐，请展开对应周期，选择“编辑周期”。</p>'
+if(!entry.elements.titleText)fields.insertAdjacentHTML('afterbegin','<label>客户名称<input name=titleText required maxlength=80></label>')
+entry.elements.titleText.value=client.name;regionField(client.region)
+if(p)fields.insertAdjacentHTML('afterbegin','<p>当前第 '+(periodsFor(client).indexOf(p)+1)+' 期 · '+p.d+' 至 '+p.end+'<br>套餐修改仅对本期生效，已交付数量保留。</p>')
+fields.insertAdjacentHTML('beforeend','<button type=button id=removeClient style="display:block;margin-top:18px;color:#b62626;border-color:#f1baba">删除客户</button>')
+document.querySelector('#removeClient').onclick=()=>deleteClient(id)
+}
+function openForm(k,id=0,e=-1){
+clientEdit=0
+save.hidden=false;kind=k;cid=id;editId=e
+let x=records.find(a=>a.id===e),c=records.find(a=>a.id===id),q=packages[e],a=entry.elements
+heading.textContent=({c:'新增客户',p:'登记续费',d:x?'编辑交付':'记录交付',s:q?'编辑套餐':'新增套餐'})[k]+(c?' · '+c.name:'')
+problem.textContent=''
+if(k==='s'){
+fields.innerHTML='<label>套餐名称<input required name=titleText maxlength=40></label><div class=pair>'+num('直播场次（场）','l',q?.l??0)+num('视频数量（条）','v',q?.v??0)+'</div><small>按每个合作周期填写，未包含的项目填 0。</small>'
+a.titleText.value=q?.name||''
+fields.insertAdjacentHTML('beforeend','<label>套餐标记颜色<input name=color type=color value="'+(q?.color||autoColor())+'"></label><small>颜色同步到所有周期，名称与配额仅用于新登记。</small>')
+}else if(k==='d'){
+fields.innerHTML='<label>交付内容<select name=type required><option value="" disabled selected>请选择交付内容</option><option>视频</option><option>直播</option></select></label><div id=params></div>'+dateInput('交付日期','day',x?.d||today())
+a.day.min=c.d;a.day.max=today()
+if(!x){
+let latest=periodsFor(c).filter(p=>p.d<=today()).at(-1)
+if(!latest){problem.textContent='合作尚未开始，暂时不能记录交付。';save.hidden=true}
+else if(latest.end<today()){a.day.value=latest.end;problem.textContent='当前没有生效周期，补录时请核对交付日期。'}
+}
+let draft={topics:(x?.topics||[]).join('\n')}
+a.type.onchange=()=>{
+for(let el of params.querySelectorAll('input,textarea'))draft[el.name]=el.value
+params.innerHTML='<div class=block>'+(a.type.value==='视频'?'<label>视频主题（必填）<textarea required name=topics rows=5 placeholder="例如：春季新品试喝&#10;咖啡师的一天"></textarea></label><span class=topicHelp>每行一个主题，每行计 1 条。相同主题可重复填写。</span><p id=topicCount></p>'+(x?.n?'<small>原记录 '+x.n+' 条，保存后按填写的主题行数更新。</small>':''):num('直播场次（场）','live',x?.live||1,1)+'<div class=pair>'+num('成交额（元）','sales',(x?.sales||0)/100,0,true)+'</div>')+'</div>'
+for(let el of params.querySelectorAll('input,textarea'))if(el.name in draft)el.value=draft[el.name]
+if(a.topics){
+a.topics.oninput=()=>{topicCount.textContent='本次交付 '+topicLines(a.topics.value).length+' 条视频';problem.textContent=''}
+a.topics.oninput()
+}
+}
+if(x){a.type.value=x.live?'直播':'视频';a.type.onchange()}
+}else{
+let last=c&&periodsFor(c).at(-1),d=x?.d||(c?shift(last.end,1):today())
+fields.innerHTML=(c?'':'<label>客户名称<input name=titleText required maxlength=80></label>')+'<label>订阅套餐<select required name=plan></select></label><div class=block id=quota></div>'+dateInput(c?'本期合作开始日期':'首次合作日期（首期开始）','day',d)+dateInput('本期合作结束日期','end',shift(d,29))+'<small>默认 30 天，可修改。结束当天计入本期。</small>'
+packages.forEach((q,j)=>a.plan.add(new Option(q.name,j)))
+if(x){
+heading.textContent=c?'编辑续费周期 · '+c.name:'编辑客户与周期'
+if(!c){
+a.titleText.value=x.name
+
+}
+a.end.value=x.end
+a.plan.add(new Option(x.plan+'（保留原配额）','keep'))
+}
+if(c){fields.insertAdjacentHTML('beforeend',dateInput('实际续费日期','paid',x?.paid||today()));a.paid.max=today()}
+a.plan.value=x?'keep':last?.j??0
+a.plan.onchange=()=>{let q=a.plan.value==='keep'?x:packages[a.plan.value];quota.textContent='每期包含直播 '+q.l+' 场 · 视频 '+q.v+' 条'}
+a.plan.onchange()
+a.day.onchange=()=>{if(a.day.value){a.end.min=a.day.value;if(!x&&(!a.end.dataset.manual||!a.end.value))a.end.value=shift(a.day.value,29)}}
+if(k==='c'&&!x)regionField(region)
+a.end.min=d;a.end.oninput=()=>a.end.dataset.manual='yes'
+}
+modal.showModal();modal.scrollTop=0
+}
+entry.onsubmit=ev=>{
+ev.preventDefault();if(!modal.open||save.hidden)return;const prev=structuredClone({records,packages,region,query:search.value,label:heading.textContent.split(' · ')[0]})
+const f=new FormData(entry),val=k=>String(f.get(k)||'').trim(),name=val('titleText'),d=val('day'),end=val('end'),c=records.find(x=>x.id===cid),fail=t=>problem.textContent=t
+const editing=clientEdit&&records.find(x=>x.id===clientEdit)
+if(editing){
+if((currentPeriod(editing)?.id||-1)!==editId)return fail('当前周期已变化，请重新打开编辑窗口。')
+if(!name||records.some(x=>x.k==='c'&&x.id!==clientEdit&&x.name===name))return fail('请填写不重复的客户名称')
+}
+if(editing&&editId===-1){
+editing.name=name
+}else if(kind==='s'){
+let l=+val('l'),v=+val('v')
+if(!name||packages.some((q,j)=>j!==editId&&q.name===name))return fail('请填写不重复的套餐名称')
+if(!l&&!v)return fail('请至少设置一项交付数量')
+let color=val('color')
+if(packages.some((p,i)=>i!==editId&&p.color===color))return fail('该颜色已使用，请选择其他颜色')
+packages[editId<0?packages.length:editId]={name,l,v,color}
+page(true)
+}else if(kind==='d'){
+if(!periodsFor(c).some(p=>p.d<=d&&p.end>=d))return fail('交付日期不在任何合作周期内，请核对日期或登记续费。')
+let topics=topicLines(val('topics'))
+if(val('type')==='视频'&&!topics.length)return fail('请填写视频主题')
+const previous=records.find(r=>r.id===editId)
+if(previous?.n&&topics.length!==previous.n&&!confirm('原记录有 '+previous.n+' 条视频，本次将改为 '+topics.length+' 条，确认保存？'))return
+let row={k:'d',cid,d,name:val('type'),topics,live:+val('live'),n:topics.length,sales:Math.round(+val('sales')*100)}
+if(editId>0)Object.assign(records.find(item=>item.id===editId),row)
+else records.push({...row,id:nextId++})
+}else{
+let old=records.find(a=>a.id===editId),owner=c||old
+if(d.length!==10||end.length!==10||end<d)return fail('请核对起止日期，年份应为四位数。')
+if(!c&&(!name||records.some(x=>x.k==='c'&&x.id!==editId&&x.name===name)))return fail('请填写不重复的客户名称')
+if(owner){
+if(c&&val('paid').length!==10)return fail('请核对实际续费日期。')
+if(c&&val('paid')<c.d)return fail('续费日期不能早于首次合作日期。')
+if(!c&&periodsFor(owner).some(p=>p.paid&&p.paid<d))return fail('首次合作日期不能晚于已登记的续费日期。')
+let others=periodsFor(owner).filter(p=>p.id!==editId)
+if(others.some(p=>p.d<=end&&p.end>=d)||(!c&&others.some(p=>p.d<=end))||(c&&d<=c.d))return fail('周期日期重叠或早于首次合作，请核对。')
+if(old&&records.some(a=>a.k==='d'&&a.cid===owner.id&&a.d>=old.d&&a.d<=old.end&&(a.d<d||a.d>end)))return fail('调整后会有交付记录落在周期外，请先修改对应的交付日期。')
+}
+let row={...old,id:old?.id||nextId++,k:kind,cid,d,name:kind==='p'?(old?.name||''):name,end,paid:val('paid')}
+if(val('plan')!=='keep')assign(row,+val('plan'),end)
+if(old)Object.assign(old,row);else records.push(row)
+if(kind==='c'&&!name.includes(search.value.trim()))search.value=''
+}
+if(editing){
+editing.name=name
+if(!name.includes(search.value.trim()))search.value=''
+}
+if(f.has('region')){
+const target=editing||records.at(-1)
+target.region=val('region')
+if(region!==target.region){region=target.region;search.value=''}
+}
+changes.push(prev);modal.close();persist()
+}
+let revision=-1,busy=false,reading=false
+const syncLabel=document.getElementById('sync')
+
+function draw(){refresh();if(!catalog.hidden)page(true);statusBar()}
+function persist(){draw()}
+function example(name,id,region,plan,offset){
+ const c={id,k:'c',cid:0,name,region,d:shift(today(),offset)}
+ assign(c,plan,shift(c.d,29))
+ records.push(c)
+}
+example('模拟客户 A · 烘焙店',1,'local',1,-8)
+example('模拟客户 B · 花店',2,'away',3,-12)
+records.push({id:3,k:'d',cid:1,name:'视频',d:shift(today(),-2),n:2,topics:['面包出炉过程','新品试吃'],live:0,sales:0},
+{id:4,k:'d',cid:1,name:'直播',d:today(),n:0,topics:[],live:1,sales:128000},
+{id:5,k:'d',cid:2,name:'视频',d:today(),n:1,topics:['花束包装教学'],live:0,sales:0})
+nextId=6
+onhashchange=()=>{if(!modal.open)switchRegion(location.hash==='#away'?'away':'local')}
+syncLabel.hidden=true
+draw()
+document.getElementById('networkTest').textContent='页面已连通 · 单机演示'
+</script></html>
