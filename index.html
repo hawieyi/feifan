@@ -185,12 +185,21 @@ const latest=periods.filter(p=>p.d<=today()).at(-1)
 const expired='<span class=expired>🔴 已到期</span>'
 const days=latest?(Date.parse(latest.end)-Date.parse(today()))/86400000:null
 const reminder=!latest?'':days<=0?expired:days<=7?'<span class=soon>'+(days<=3?'🟠':'🟡')+' 剩余 '+days+' 天</span>':''
+const deliveries=rows.filter(x=>x.k==='d')
+const actual=deliveries.filter(x=>x.d<=today())
+total.push(...actual)
 periods.forEach((p,i)=>{
-let next=periods[i+1]?.d,active=p.d<=today()&&p.end>=today(),items=rows.filter(x=>x.k==='d'&&x.d>=p.d&&x.d<=p.end).sort((a,b)=>b.d.localeCompare(a.d)),n=items.reduce((s,x)=>s+x.n,0)
-total.push(...items)
+let next=periods[i+1]?.d,active=p.d<=today()&&p.end>=today(),items=actual.filter(x=>x.d>=p.d&&x.d<=p.end).sort((a,b)=>b.d.localeCompare(a.d)),n=items.reduce((s,x)=>s+x.n,0)
+
 body='<details data-period="'+p.id+'" '+((active&&!collapsed.has(String(p.id)))||expanded.has(String(p.id))?'open':'')+'><summary><em>'+counts(items)+'</em>第 '+(i+1)+' 期 · '+tag(p)+' · '+(p===latest&&days<=0?expired:active?'当前周期':p.d>today()?'未开始':'已结束')+'<span class=dates>'+p.d+' 至 '+p.end+'</span></summary><button class=fix onclick="openForm(\''+p.k+'\','+(i?c.id:0)+','+p.id+')">编辑周期</button>' +(items.length?' <button class=fix onclick="pickRecord('+c.id+','+p.id+')">修改交付</button>':'')+metrics(items,p)+videoList(items)+'</details>'+body
 })
-if(c.name.includes(search.value.trim()))html+='<div class=row><div><b>'+esc(c.name)+'</b>'+tag(latest)+reminder+'<small>首次合作 '+c.d+'</small></div><div><button class=fix onclick="editClient('+c.id+')">编辑客户</button><button onclick="openForm(\'p\','+c.id+')">登记续费</button> <button class=primary onclick="openForm(\'d\','+c.id+')">＋ 记录交付</button></div></div><br>'+body
+for(const [title,group] of [
+ ['周期外交付 · 已计入累计',actual.filter(x=>!periods.some(p=>p.d<=x.d&&x.d<=p.end))],
+ ['未来交付 · 到当天计入',deliveries.filter(x=>x.d>today())]
+]){
+ if(group.length)body='<details open><summary>'+title+' · '+counts(group)+'</summary>'+group.sort((a,b)=>b.d.localeCompare(a.d)).map(x=>'<div class=row><span>'+x.d+' · '+(x.live?'直播 '+x.live+' 场 · '+cash(x.sales):'视频 '+x.n+' 条 · '+esc(x.topics?.join('、')||'主题待补录'))+'</span><button class=fix onclick="openForm(\'d\','+c.id+','+x.id+')">修改交付</button></div>').join('')+'</details>'+body
+}
+if(c.name.includes(search.value.trim()))html+='<div class=row><div><b>'+esc(c.name)+'</b>'+tag(latest)+reminder+'<small>首次合作 '+c.d+' <button class=fix onclick="openForm(\'c\',0,'+c.id+')">修改首次合作日期</button></small></div><div><button class=fix onclick="editClient('+c.id+')">编辑客户</button><button onclick="openForm(\'p\','+c.id+')">登记续费</button> <button class=primary onclick="openForm(\'d\','+c.id+')">＋ 记录交付</button></div></div><br>'+body
 }
 customerCount.textContent='合作客户 '+clients.length+' 家'
 stats.innerHTML='<article class="accent"><p>累计交付</p><strong>'+counts(total)+'</strong></article>'
@@ -237,27 +246,17 @@ function mountDeliveryDate(client,record){
  const panel=document.getElementById('datePanel'),toggle=document.getElementById('openCalendar')
  const label=document.getElementById('dateNote'),grid=document.getElementById('dateGrid')
  const caption=document.getElementById('monthTitle'),back=document.getElementById('backMonth'),forward=document.getElementById('forwardMonth')
- const periods=periodsFor(client),now=today(),latest=periods.filter(p=>p.d<=now).at(-1)
- const periodIndex=d=>d&&d<=today()?periods.findIndex(p=>p.d<=d&&p.end>=d):-1
- day.min=periods[0].d
- if(!latest){
-  day.value='';day.disabled=toggle.disabled=save.disabled=true
-  label.textContent='首次合作从 '+day.min+' 开始，暂不能登记实际交付。'
-  label.className='dateError';return
- }
- day.max=latest.end<now?latest.end:now
- day.value=record?.d||day.max
+ const periods=periodsFor(client),now=today()
+ const periodIndex=d=>periods.findIndex(p=>p.d<=d&&p.end>=d)
+ day.min='0001-01-01';day.max='9999-12-31'
+ day.value=record?.d||now
  let month=day.value.slice(0,7)
  const two=n=>String(n).padStart(2,'0')
  function update(){
   const pos=periodIndex(day.value)
-  save.disabled=pos<0
-  label.className=pos<0?'dateError':''
-  if(pos<0){
-   label.textContent=!day.value?'请选择实际交付日期':day.value>today()?'不能登记未来交付':day.value<day.min?'日期早于首次合作':'该日期不在合作周期内，请重新选择。'
-  }else{
-   label.textContent='第 '+(pos+1)+' 期 · '+periods[pos].plan+' · '+periods[pos].d+' 至 '+periods[pos].end
-  }
+  save.disabled=day.value.length!==10
+  label.className=save.disabled?'dateError':''
+  label.textContent=save.disabled?'请选择有效日期':(pos<0?'周期外 · 不占套餐额度':'第 '+(pos+1)+' 期 · '+periods[pos].plan+' · '+periods[pos].d+' 至 '+periods[pos].end)+(day.value>today()?' · 到当天计入交付':' · 计入累计交付')
   problem.textContent=''
  }
  function showCalendar(){
@@ -277,7 +276,7 @@ function mountDeliveryDate(client,record){
    btn.setAttribute('aria-label',d)
    btn.setAttribute('aria-pressed',String(day.value===d))
    if(d===today())btn.setAttribute('aria-current','date')
-   btn.disabled=periodIndex(d)<0
+   
    btn.onclick=()=>choose(d)
    grid.append(btn)
   }
@@ -290,13 +289,13 @@ function mountDeliveryDate(client,record){
  function open(v){
   panel.hidden=!v;toggle.setAttribute('aria-expanded',String(v))
   toggle.textContent=v?'收起日历':'选择日期'
-  if(v){month=(periodIndex(day.value)>=0?day.value:day.max).slice(0,7);showCalendar()}
+  if(v){month=(day.value.length===10?day.value:today()).slice(0,7);showCalendar()}
  }
  function choose(d){day.value=d;update();open(false);toggle.focus({preventScroll:true})}
  back.onclick=()=>move(-1);forward.onclick=()=>move(1)
  toggle.onclick=()=>open(panel.hidden)
  const todayBtn=document.getElementById('chooseToday')
- todayBtn.disabled=periodIndex(now)<0;todayBtn.onclick=()=>choose(today())
+ todayBtn.onclick=()=>choose(today())
  day.oninput=()=>{update();open(false)}
  day.onchange=day.oninput
  update()
@@ -307,7 +306,7 @@ let period=data.find(x=>x.id===pid)
 heading.textContent='选择要修改的交付'
 problem.textContent=''
 fields.innerHTML='<div id=choices></div>'
-for(let x of data.filter(x=>x.k==='d'&&x.cid===id&&x.d>=period.d&&x.d<=period.end).sort((a,b)=>b.d.localeCompare(a.d))){
+for(let x of data.filter(x=>x.k==='d'&&x.cid===id&&x.d<=today()&&x.d>=period.d&&x.d<=period.end).sort((a,b)=>b.d.localeCompare(a.d))){
 let btn=document.createElement('button')
 btn.type='button';btn.style='width:100%;margin:6px 0;text-align:left'
 btn.textContent=x.d+' · '+(x.live?'直播 '+x.live+' 场 · '+cash(x.sales):'视频 '+x.n+' 条 · '+(x.topics?.[0]||'主题待补录'))
@@ -346,7 +345,7 @@ fields.insertAdjacentHTML('beforeend','<label>套餐标记颜色<input name=colo
 }else if(k==='d'){
 fields.innerHTML=`<label for="deliveryDay">交付日期</label><div class="dateRow"><input type=date id=deliveryDay name=day required><button type=button aria-controls=datePanel aria-expanded=false id=openCalendar>选择日期</button></div>
 <div id=datePanel hidden><div class=monthNav><button type=button id=backMonth aria-label="上一月">‹</button><b id=monthTitle aria-live=polite></b><button type=button id=forwardMonth aria-label="下一月">›</button></div><div id=dateGrid></div>
-<div class=row><small>仅限合作期内，最晚可选今天</small><button type=button id=chooseToday>今天</button></div></div>
+<div class=row><small>可跨月选择，也可直接输入日期</small><button type=button id=chooseToday>今天</button></div></div>
 <small id=dateNote role=status></small>
 <label>交付内容<select name=type required><option value="" disabled selected>请选择交付内容</option><option>视频</option><option>直播</option></select></label><div id=params></div>`
 mountDeliveryDate(c,x)
@@ -363,7 +362,7 @@ a.topics.oninput()
 if(x){a.type.value=x.live?'直播':'视频';a.type.onchange()}
 }else{
 let last=c&&periodsFor(c).at(-1),d=x?.d||(c?shift(last.end,1):today())
-fields.innerHTML=(c?'':'<label>客户名称<input name=titleText required maxlength=80></label>')+'<label>订阅套餐<select required name=plan></select></label><div class=block id=quota></div>'+dateInput(c?'本期合作开始日期':'首次合作日期（首期开始）','day',d)+dateInput('本期合作结束日期','end',shift(d,29))+'<small>默认 30 天，可修改。结束当天计入本期。</small>'
+fields.innerHTML=(c?'':'<label>客户名称<input name=titleText required maxlength=80></label>')+'<label>订阅套餐<select required name=plan></select></label><div class=block id=quota></div>'+dateInput(c?'本期合作开始日期':'首次合作日期（首期开始）','day',d)+dateInput('本期合作结束日期','end',shift(d,29))+'<small>结束当天计入本期。交付按日期自动归期，周期外记录单独显示。</small>'
 packages.forEach((q,j)=>a.plan.add(new Option(q.name,j)))
 if(x){
 heading.textContent=c?'编辑续费周期 · '+c.name:'编辑客户与周期'
@@ -378,7 +377,7 @@ if(c){fields.insertAdjacentHTML('beforeend',dateInput('实际续费日期','paid
 a.plan.value=x?'keep':last?.j??0
 a.plan.onchange=()=>{let q=a.plan.value==='keep'?x:packages[a.plan.value];quota.textContent='每期包含直播 '+q.l+' 场 · 视频 '+q.v+' 条'}
 a.plan.onchange()
-a.day.onchange=()=>{if(a.day.value){a.end.min=a.day.value;if(!x&&(!a.end.dataset.manual||!a.end.value))a.end.value=shift(a.day.value,29)}}
+a.day.oninput=()=>{a.end.min=a.day.value};a.day.onchange=()=>{if(a.day.value){a.end.min=a.day.value;if(!x&&(!a.end.dataset.manual||!a.end.value))a.end.value=shift(a.day.value,29)}}
 if(k==='c'&&!x)regionField(region)
 a.end.min=d;a.end.oninput=()=>a.end.dataset.manual='yes'
 }
@@ -403,8 +402,7 @@ if(packages.some((p,i)=>i!==editId&&p.color===color))return fail('该颜色已�
 packages[editId<0?packages.length:editId]={name,l,v,color}
 page(true)
 }else if(kind==='d'){
-if(!d||d>today())return fail('请选择今天或之前的实际交付日期。')
-if(!periodsFor(c).some(p=>p.d<=d&&p.end>=d))return fail('交付日期不在任何合作周期内，请核对日期或登记续费。')
+if(d.length!==10)return fail('请核对交付日期。')
 let topics=topicLines(val('topics'))
 if(val('type')==='视频'&&!topics.length)return fail('请填写视频主题')
 const previous=records.find(r=>r.id===editId)
@@ -418,11 +416,12 @@ if(d.length!==10||end.length!==10||end<d)return fail('请核对起止日期，�
 if(!c&&(!name||records.some(x=>x.k==='c'&&x.id!==editId&&x.name===name)))return fail('请填写不重复的客户名称')
 if(owner){
 if(c&&val('paid').length!==10)return fail('请核对实际续费日期。')
-if(c&&val('paid')<c.d)return fail('续费日期不能早于首次合作日期。')
-if(!c&&periodsFor(owner).some(p=>p.paid&&p.paid<d))return fail('首次合作日期不能晚于已登记的续费日期。')
 let others=periodsFor(owner).filter(p=>p.id!==editId)
 if(others.some(p=>p.d<=end&&p.end>=d)||(!c&&others.some(p=>p.d<=end))||(c&&d<=c.d))return fail('周期日期重叠或早于首次合作，请核对。')
-if(old&&records.some(a=>a.k==='d'&&a.cid===owner.id&&a.d>=old.d&&a.d<=old.end&&(a.d<d||a.d>end)))return fail('调整后会有交付记录落在周期外，请先修改对应的交付日期。')
+if(old&&(old.d!==d||old.end!==end)){
+ const moved=records.filter(a=>a.k==='d'&&a.cid===owner.id&&((a.d>=old.d&&a.d<=old.end)!==(a.d>=d&&a.d<=end)))
+ if(moved.length&&!confirm('修改日期将改变 '+moved.length+' 笔交付的周期归属。未匹配的记录会单独显示，原交付日期和内容保留。确认修改？'))return
+}
 }
 let row={...old,id:old?.id||nextId++,k:kind,cid,d,name:kind==='p'?(old?.name||''):name,end,paid:val('paid')}
 if(val('plan')!=='keep')assign(row,+val('plan'),end)
